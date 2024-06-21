@@ -5,6 +5,8 @@ dotnet add package Ephemerally.Redis
 ```
 The fixed number of databases in a Redis instance creates a challenge for using them in an ephemeral way. To overcome this, certain high-level Ephemerally types like `EphemeralConnectionMultiplexer` internally employ a mechanism to control exclusive access to each database called `FixedSizeObjectPool`. It is recommended to use the high-level components rather than dealing with the Redis databases directly.
 
+If using in tests, check out [[Ephemerally.Redis.Xunit]] for premade fixtures.
+
 ## IConnectionMultiplexer
 ✔️ recommended
 

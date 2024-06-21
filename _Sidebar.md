@@ -2,7 +2,7 @@
 
 # Packages
 
-## [[Ephemerally]]  
-[[Ephemerally.Azure.Cosmos]]  
-[[Ephemerally.Redis]]  
-[[Ephemerally.Redis.Xunit]]
+### [[Ephemerally]]  
+### [[Ephemerally.Azure.Cosmos]]  
+### [[Ephemerally.Redis]]  
+### [[Ephemerally.Redis.Xunit]]

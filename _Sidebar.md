@@ -2,4 +2,5 @@
 
 # Packages
 
+[[Ephemerally]]
 [[Ephemerally.Azure.Cosmos]]

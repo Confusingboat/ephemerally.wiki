@@ -1,5 +1,3 @@
-# Welcome
-
 # Packages
 
 ### [[Ephemerally]]  

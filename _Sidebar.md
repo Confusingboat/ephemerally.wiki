@@ -2,4 +2,4 @@
 
 # Packages
 
-[[Cosmos DB|ephemerally.azure.cosmos]]
+[[Ephemerally.Azure.Cosmos]]

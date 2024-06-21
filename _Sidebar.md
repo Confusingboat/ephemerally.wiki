@@ -3,4 +3,5 @@
 # Packages
 
 [[Ephemerally]]  
-[[Ephemerally.Azure.Cosmos]]
+[[Ephemerally.Azure.Cosmos]]  
+[[Ephemerally.Redis.Xunit]]

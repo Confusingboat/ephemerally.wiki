@@ -2,4 +2,4 @@
 
 # Libraries
 
-### Cosmos DB
+[[Cosmos DB|ephemerally.azure.cosmos]]

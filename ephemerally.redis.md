@@ -13,12 +13,12 @@ The fixed number of databases in a Redis instance creates a challenge for using 
 IConnectionMultiplexer standardMultiplexer = ConnectionMultiplexer.ConnectAsync(...);
 
 // Use it to create an ephemeral multiplexer (a single instance should be reused everywhere per Redis instance/cluster)
-IConnectionMultiplexer ephemeralMultiplexer = standardMultiplexer.ToEphemeralMultiplexer();
+await using IConnectionMultiplexer ephemeralMultiplexer = standardMultiplexer.ToEphemeralMultiplexer();
 //     .AsEphemeralMultiplexer() is also available if you think you might
 //     already have an EphemeralConnectionMultiplexer instance behind IConnectionMultiplexer
 
 // Get databases from the ephemeral multiplexer ONLY*
-await using var db0 = ephemeralMultiplexer.GetDatabase();
+await using var db0 = ephemeralMultiplexer.GetEphemeralDatabase();
 ```
 _* EphemeralConnectionMultiplexer instances can be configured to use a specific set of databases. In these cases it is safe to use another multiplexer to access other databases not given to the EphemeralConnectionMultiplexer, but it is important to not overlap usage and allow the EphemeralConnectionMultiplexer exclusive access to its set of databases._
 

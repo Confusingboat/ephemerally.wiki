@@ -53,10 +53,51 @@ public class CustomCosmosClientFixture : CosmosClientFixture
 
 Use the default `EphemeralCosmosDatabaseFixture`, which uses `CosmosEmulatorClientFixture` by default, to provide an ephemeral `Database` instance
 ```csharp
+public class DatabaseFixtureUsageExampleTests(EphemeralCosmosDatabaseFixture fixture)
+    : IClassFixture<EphemeralCosmosDatabaseFixture>
+{
+    [Fact]
+    public async Task TestUsingDatabase()
+    {
+        // Ephemeral databases go nicely with ephemeral containers to keep tests isolated
+        await using var container = await fixture.Database.CreateEphemeralContainerAsync();
+    }
+}
+```
+
+Use a customized fixture that connects using the custom `CosmosClient` from a previous example
+```csharp
+public class CustomDatabaseFixtureWithCustomClientUsageExampleTests(CustomEphemeralDatabaseFixture fixture)
+    : IClassFixture<CustomEphemeralDatabaseFixture>
+{
+    [Fact]
+    public async Task TestUsingDatabase()
+    {
+        // Ephemeral databases go nicely with ephemeral containers to keep tests isolated
+        await using var container = await fixture.Database.CreateEphemeralContainerAsync();
+    }
+}
+
+public class CustomEphemeralDatabaseFixture() : EphemeralCosmosDatabaseFixture(new CustomCosmosClientFixture());
 ```
 
 ## Container Fixture
 
 Use the default `EphemeralCosmosContainerFixture, which uses `EphemeralCosmosDatabaseFixture` by default, to provide an ephemeral `Container` instance
 ```csharp
+public class ContainerFixtureUsageExampleTests(EphemeralCosmosContainerFixture fixture)
+    : IClassFixture<EphemeralCosmosContainerFixture>
+{
+    [Fact]
+    public async Task TestUsingContainer()
+    {
+        // Do something with the container
+        await fixture.Container.CreateItemAsync(
+            new
+            {
+                id = "12345",
+                message = "Hello World!"
+            });
+    }
+}
 ```
